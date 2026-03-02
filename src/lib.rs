@@ -25,6 +25,7 @@ pub mod my_anime_log {
     status: Status,
     tipo: Types,
 ) -> Result<()> {
+    require!(ctx.accounts.animelog.animes.len() < 20, Errores::MaxAnimesReached);
     require!(score >= 1 && score <= 10, Errores::ScoreInvalid);
     require!(!title.is_empty(), Errores::EmptyTitle);
     
